@@ -1,0 +1,18 @@
+services:
+  code-server:
+    build: .
+    container_name: code-server
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - PASSWORD=password
+      - GITHUB_TOKEN=ghp_your_token_here
+      - GITHUB_REPOSITORY=username/repository
+      - GIT_USERNAME=Your Name
+      - GIT_EMAIL=your.email@example.com
+    ports:
+      - 8443:8443
+    volumes:
+      - ./config:/config
+    restart: unless-stopped
