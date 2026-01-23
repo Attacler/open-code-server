@@ -31,6 +31,7 @@ if [ -n "$GITHUB_REPOSITORY" ] && [ -n "$GITHUB_TOKEN" ]; then
         if [ -z "$(ls -A $WORKSPACE_DIR)" ]; then
             echo "Workspace is empty, cloning repository..."
             git clone "https://github.com/${GITHUB_REPOSITORY}.git" "$WORKSPACE_DIR"
+            chown -R abc:abc "$WORKSPACE_DIR"
             echo "Repository cloned successfully"
         else
             echo "Workspace is not empty, skipping clone"
@@ -38,6 +39,8 @@ if [ -n "$GITHUB_REPOSITORY" ] && [ -n "$GITHUB_TOKEN" ]; then
     else
         echo "Workspace directory does not exist, skipping clone"
     fi
+    
+    rm -f "$WORKSPACE_DIR/.git/index.lock" 2>/dev/null || true
 fi
 
 exec /init
