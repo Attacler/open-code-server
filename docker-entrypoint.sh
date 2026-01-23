@@ -18,13 +18,6 @@ else
     echo "Warning: GIT_EMAIL not set"
 fi
 
-if [ -n "$GITHUB_TOKEN" ]; then
-    echo "Configuring GitHub credentials..."
-    HOME=/config sudo -u abc git config --global credential.helper store
-    HOME=/config sudo -u abc sh -c "echo 'https://${GITHUB_TOKEN}@github.com' > ~/.git-credentials"
-    echo "GitHub token configured for git operations"
-fi
-
 if [ -n "$GITHUB_REPOSITORY" ] && [ -n "$GITHUB_TOKEN" ]; then
     WORKSPACE_DIR="/config/workspace"
     
@@ -32,10 +25,14 @@ if [ -n "$GITHUB_REPOSITORY" ] && [ -n "$GITHUB_TOKEN" ]; then
         if [ -z "$(ls -A $WORKSPACE_DIR)" ]; then
             echo "Workspace is empty, cloning repository..."
             git clone "https://github.com/${GITHUB_REPOSITORY}.git" "$WORKSPACE_DIR"
+            cd "$WORKSPACE_DIR"
+            git remote set-url origin "https://${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
             chown -R abc:abc "$WORKSPACE_DIR"
             echo "Repository cloned successfully"
         else
             echo "Workspace is not empty, skipping clone"
+            cd "$WORKSPACE_DIR"
+            git remote set-url origin "https://${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" 2>/dev/null || true
         fi
     else
         echo "Workspace directory does not exist, skipping clone"
