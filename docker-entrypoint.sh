@@ -20,8 +20,8 @@ fi
 
 if [ -n "$GITHUB_TOKEN" ]; then
     echo "Configuring GitHub credentials..."
-    sudo -u abc git config --global credential.helper store
-    sudo -u abc sh -c "echo 'https://${GITHUB_TOKEN}@github.com' > /config/.git-credentials"
+    HOME=/config sudo -u abc git config --global credential.helper store
+    HOME=/config sudo -u abc sh -c "echo 'https://${GITHUB_TOKEN}@github.com' > ~/.git-credentials"
     echo "GitHub token configured for git operations"
 fi
 
