@@ -24,7 +24,7 @@ if [ -n "$GITHUB_REPOSITORY" ] && [ -n "$GITHUB_TOKEN" ]; then
     if [ -d "$WORKSPACE_DIR" ]; then
         if [ -z "$(ls -A $WORKSPACE_DIR)" ]; then
             echo "Workspace is empty, cloning repository..."
-            git clone "https://github.com/${GITHUB_REPOSITORY}.git" "$WORKSPACE_DIR"
+            git clone "https://oauth2:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$WORKSPACE_DIR"
             cd "$WORKSPACE_DIR"
             git remote set-url origin "https://${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
             chown -R abc:abc "$WORKSPACE_DIR"
